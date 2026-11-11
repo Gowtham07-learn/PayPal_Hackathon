@@ -1,0 +1,72 @@
+name: PayPal Sandbox Integration (Manual / Configured)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sandbox-smoke:
+    runs-on: ubuntu-latest
+    if: ${{ vars.ENABLE_PAYPAL_SANDBOX_CI == 'true' }}
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Verify PayPal Sandbox OAuth & Orders v2 Creation + Verification
+        env:
+          PAYPAL_ENVIRONMENT: sandbox
+          PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+          PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+        run: |
+          python -c "
+          import uuid
+          from app.integrations.paypal.client import PayPalSandboxClient
+
+          c = PayPalSandboxClient()
+          tok = c.get_access_token()
+          assert len(tok) > 10, 'Empty access token'
+
+          checkout_id = f'ci-{uuid.uuid4().hex[:12]}'
+          intent_id = 'ci-intent-001'
+          cart_snapshot = {
+              'currency': 'USD',
+              'subtotal_minor_units': 9000,
+              'shipping_minor_units': 0,
+              'tax_minor_units': 0,
+              'total_minor_units': 9000,
+              'items': [
+                  {
+                      'sku': 'SKU-SONY-720N',
+                      'title': 'Sony WH-CH720N Wireless Noise-Canceling Headphones',
+                      'quantity': 1,
+                      'unit_price_minor_units': 9000,
+                  }
+              ],
+          }
+          created = c.create_order(
+              checkout_id=checkout_id,
+              intent_id=intent_id,
+              intent_version=1,
+              cart_snapshot=cart_snapshot,
+              idempotency_key=f'ci-idem-{uuid.uuid4().hex[:12]}',
+          )
+          assert created.order_id, 'Missing PayPal order_id'
+          assert created.approval_url, 'Missing PayPal approval_url'
+
+          verified = c.get_order_and_verify(
+              order_id=created.order_id,
+              expected_amount_minor_units=9000,
+              expected_currency='USD',
+              expected_checkout_id=checkout_id,
+              expected_intent_id=intent_id,
+              expected_intent_version=1,
+              expected_cart_items=cart_snapshot['items'],
+          )
+          assert verified.order_id == created.order_id
+          print(f'PayPal Sandbox OAuth + Order Create + Order Verify succeeded: {created.order_id}')
+          "
