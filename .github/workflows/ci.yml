@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Lint with ruff
+        run: python -m ruff check app tests
+      - name: Run database migrations
+        run: python -m alembic upgrade head
+      - name: Run backend unit, security & integration tests
+        env:
+          AI_PROVIDER: fixture
+          INTENT_HMAC_SECRET: ci-only-hmac-secret-at-least-32-characters
+        run: python -m pytest -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package.json
+      - name: Install dependencies
+        run: npm install
+      - name: Lint frontend
+        run: npm run lint
+      - name: TypeScript check & production build
+        run: npm run build
+      - name: Run Vitest unit tests
+        run: npm test
