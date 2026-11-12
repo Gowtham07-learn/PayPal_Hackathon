@@ -10,7 +10,7 @@ from app.core.config import get_settings
 
 def _build_engine():
     settings = get_settings()
-    url = settings.database_url
+    url = settings.sqlalchemy_database_url
     connect_args = {}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False

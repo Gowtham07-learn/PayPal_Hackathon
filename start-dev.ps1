@@ -16,6 +16,7 @@ Write-Host "  Frontend UI : http://localhost:5173" -ForegroundColor Green
 $BackendJob = Start-Process -FilePath $VenvPython `
     -ArgumentList "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload" `
     -WorkingDirectory (Join-Path $RootDir "backend") `
+    -WindowStyle Hidden `
     -PassThru
 
 try {

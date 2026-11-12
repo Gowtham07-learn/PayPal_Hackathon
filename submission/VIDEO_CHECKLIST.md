@@ -7,4 +7,4 @@
 - [ ] Verify clearly visible **"PayPal Sandbox"** / **"FIXTURE MODE"** or **"LIVE AI"** badges in footage.
 - [ ] Do not include any copyrighted background music or sensitive credentials on screen (mask `.env`!).
 - [ ] Verify total runtime is **under 3:00** (target ~2:40).
-- [ ] Upload to YouTube as **Public** (or Unlisted if permitted, Public recommended per rules) and paste URL into Devpost submission.
+- [ ] Upload to YouTube as **Public** and paste URL into Devpost submission, as required by the hackathon.

@@ -28,10 +28,20 @@ npm test
 
 ## 3. End-to-End Browser Tests (Playwright)
 
-Ensure backend (`127.0.0.1:8000`) and frontend (`127.0.0.1:5173`) are running, or let Playwright test against the running servers:
+Run setup first to install the backend virtual environment and frontend dependencies. Playwright starts and stops isolated backend (`127.0.0.1:8001`) and frontend (`127.0.0.1:5174`) servers automatically. Tests use fixture AI, blank PayPal credentials, and a separate ignored SQLite database, so they do not call payment or AI providers or modify the normal demo database. Leave ports 8001 and 5174 free.
 
 ```powershell
 cd frontend
 npx playwright install chromium
 npm run test:e2e
 ```
+
+To regenerate the seven gallery screenshots from the tested walkthrough:
+
+```powershell
+$env:SUBMISSION_SCREENSHOTS = "1"
+npm run test:e2e
+Remove-Item Env:SUBMISSION_SCREENSHOTS
+```
+
+Screenshots are saved in `submission/screenshots/` and clearly show fixture mode. Browser checks also verify that the PDF report downloads successfully. Failure screenshots and traces are retained in `frontend/test-results/`. CI runs the backend, frontend, and browser checks on Linux.

@@ -30,6 +30,14 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///./intent_shield.db"
 
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        # Hosted PostgreSQL providers may return the legacy postgres:// scheme.
+        for scheme in ("postgres://", "postgresql://"):
+            if self.database_url.startswith(scheme):
+                return "postgresql+pg8000://" + self.database_url[len(scheme):]
+        return self.database_url
+
     intent_hmac_secret: str = Field(
         default="dev-local-only-change-before-deploy-intentguard-hmac-secret",
         min_length=16,

@@ -170,6 +170,8 @@ See [`docs/DEMO_GUIDE.md`](docs/DEMO_GUIDE.md) and [`docs/PAYPAL_INTEGRATION.md`
 
 ## Documentation Index
 
+Submission drafts, verified screenshots, and remaining external steps are indexed in [`submission/README.md`](submission/README.md). Local verification results are recorded in [`submission/VERIFICATION.md`](submission/VERIFICATION.md).
+
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)
 - [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md)

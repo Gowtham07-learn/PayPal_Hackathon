@@ -479,6 +479,8 @@ describe("IntentShield Arena Frontend", () => {
   });
 
   it("renders reports page and exports authenticated PDF report", async () => {
+    // Downloads are verified by Playwright; jsdom cannot navigate blob URLs.
+    const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     const createObjectURL = vi.fn(() => "blob:report-url");
     const revokeObjectURL = vi.fn();
     Object.defineProperty(window.URL, "createObjectURL", {
@@ -511,5 +513,7 @@ describe("IntentShield Arena Frontend", () => {
     expect((exportCall?.[1]?.headers as Record<string, string>)["X-Session-Token"]).toBe(
       "test-hmac-token"
     );
+    expect(anchorClick).toHaveBeenCalled();
+    anchorClick.mockRestore();
   });
 });

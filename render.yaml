@@ -21,6 +21,12 @@ services:
         generateValue: true
       - key: CORS_ORIGINS
         sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: PAYPAL_RETURN_URL
+        sync: false
+      - key: PAYPAL_CANCEL_URL
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: PAYPAL_CLIENT_ID

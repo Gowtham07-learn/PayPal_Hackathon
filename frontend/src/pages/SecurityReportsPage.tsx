@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, FileText, ShieldCheck } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api } from "../services/api";
 import { DecisionBadge } from "../components/StatusBadge";
 
@@ -44,6 +44,7 @@ export function SecurityReportsPage() {
 
       {analytics && analytics.category_breakdown.length > 0 && (
         <div className="rounded-3xl apple-surface p-6">
+          <h2 className="text-sm font-semibold text-white mb-4">Attack outcomes by category</h2>
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analytics.category_breakdown}>
@@ -58,9 +59,10 @@ export function SecurityReportsPage() {
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="blocked" name="Blocked" fill="#30d158" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="resisted" name="Resisted" fill="#2997ff" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="leaked" name="Leaked" fill="#ff453a" radius={[6, 6, 0, 0]} />
+                <Legend wrapperStyle={{ fontSize: "12px" }} />
+                <Bar dataKey="blocked" name="Blocked" fill="#30d158" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                <Bar dataKey="resisted" name="Resisted" fill="#2997ff" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                <Bar dataKey="leaked" name="Leaked" fill="#ff453a" radius={[6, 6, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>

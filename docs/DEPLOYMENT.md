@@ -25,6 +25,11 @@ Docker is **not** required for local development. Use `setup.ps1` / `start-dev.p
 - `PAYPAL_ENVIRONMENT=sandbox` (strictly sandbox)
 - `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID` (from PayPal Developer Sandbox)
 - `GEMINI_API_KEY` or `GROQ_API_KEY` (optional for `LIVE_AI`)
+- `FRONTEND_URL` (HTTPS frontend URL)
+- `PAYPAL_RETURN_URL` (HTTPS frontend URL followed by `/arena?paypal=return`)
+- `PAYPAL_CANCEL_URL` (HTTPS frontend URL followed by `/arena?paypal=cancel`)
+
+The backend includes the PostgreSQL driver and accepts both `postgres://` and `postgresql://` connection strings. Configure the PayPal return/cancel URLs explicitly; local defaults point to localhost. A hosted PostgreSQL instance and live provider credentials are required to verify a hosted deployment.
 
 ## Optional Docker Containers
 
